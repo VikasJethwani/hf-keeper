@@ -1,0 +1,16 @@
+name: Keep HF Space Awake 24/7
+
+on:
+  schedule:
+    # Runs every 10 minutes
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # Allows you to click a button to run it manually
+
+jobs:
+  ping-space:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Ping to Hugging Face
+        run: |
+          echo "Pinging Hugging Face Space to keep it awake..."
+          curl -s -o /dev/null -w "HTTP Status: %{http_code}\n" https://vikas3680-restricted-forwarder.hf.space || echo "Ping sent."
